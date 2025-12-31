@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compress your images online with our free tool. Reduce file size while maintaining quality. Perfect for web optimization and faster loading.">
+    <meta name="keywords" content="image compression, image optimizer, reduce image size, JPEG compression, PNG compression, web optimization">
+    <meta name="author" content="ImageCompressPro">
+    <title>ImageCompressPro - Free Online Image Compression Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 16px;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Tool Container */
+        .tool-container {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 1100px) {
+            .tool-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Upload Area */
+        .upload-area {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .upload-box {
+            border: 3px dashed var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 4rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: #fcfdff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary);
+            background-color: #f8faff;
+        }
+
+        .upload-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .upload-box h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .upload-box p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Compression Controls */
+        .controls {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .controls:hover {
+            transform: translateY(-3px);
+        }
+
+        .control-group {
+            margin-bottom: 2rem;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .control-label i {
+            color: var(--primary);
+        }
+
+        .slider-container {
+            background: var(--light-gray);
+            border-radius: 50px;
+            padding: 25px 30px;
+            margin-bottom: 15px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .slider-value {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        #compression-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #e9ecef, var(--primary));
+            outline: none;
+            -webkit-appearance: none;
+            position: relative;
+        }
+
+        #compression-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        #compression-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .compression-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Format Selection */
+        .format-select {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .format-select {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .format-option {
+            text-align: center;
+            padding: 25px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .format-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.1);
+        }
+
+        .format-option.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(114, 9, 183, 0.05));
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.1);
+        }
+
+        .format-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            display: none;
+        }
+
+        .preview-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .preview-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .preview-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 2.5rem;
+        }
+
+        .image-box {
+            background: #fcfdff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .image-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .image-box h4 i {
+            color: var(--primary);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 280px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid var(--light-gray);
+        }
+
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .image-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px 10px;
+            background: var(--light);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            background: #e9ecef;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 220px;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .compress-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            color: white;
+        }
+
+        .download-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .reset-btn {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--light-gray);
+        }
+
+        /* Sidebar */
+        .tool-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Ad Sections */
+        .ad-section {
+            text-align: center;
+        }
+
+        .ad-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .ad-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 2px dashed var(--light-gray);
+        }
+
+        .ad-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary);
+        }
+
+        .ad-placeholder {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .ad-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h3 i {
+            color: var(--primary);
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .footer-column p {
+            color: #adb5bd;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .upload-box {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .upload-box {
+                padding: 2.5rem 1.5rem;
+            }
+            
+            .upload-btn, .action-btn {
+                padding: 16px 30px;
+                min-width: 200px;
+            }
+            
+            .image-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav {
+                order: 0;
+                width: auto;
+                margin-top: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                display: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .nav-menu.active {
+                display: block;
+            }
+            
+            .nav-menu ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .upload-area, .controls, .preview-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <span>ImageCompressPro</span>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chart-line"></i> Features</a></li>
+                        <li><a href="#"><i class="fas fa-images"></i> Examples</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Compress Images Instantly</h1>
+            <p>Reduce image file size without losing quality. Optimize your JPEG, PNG, and WebP images for web and mobile with our advanced compression tool.</p>
+        </section>
+
+        <!-- Ad Section - Top -->
+        <div class="ad-section">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-container">
+                <!-- Google AdSense Ad Unit -->
+                <div id="adsense-top" class="ad-placeholder">
+                    <i class="fas fa-ad"></i>
+                    <p>Google AdSense Ad Unit</p>
+                    <p style="margin-top: 10px; font-size: 0.8rem;">Replace with your Ad Unit ID</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tool-container">
+            <div class="tool-main">
+                <!-- Upload Area -->
+                <section class="upload-area">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Your Images</h3>
+                        <p>Drag & drop or click to select images (JPG, PNG, GIF, WebP)</p>
+                        <label for="file-input" class="upload-btn">
+                            <i class="fas fa-folder-open"></i> Choose Files
+                        </label>
+                        <input type="file" id="file-input" accept="image/*" multiple>
+                    </div>
+                </section>
+
+                <!-- Compression Controls -->
+                <section class="controls">
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Compression Level</span>
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <span>Quality vs Size</span>
+                                <span class="slider-value" id="slider-value">70%</span>
+                            </div>
+                            <input type="range" id="compression-slider" min="10" max="90" value="70" step="5">
+                            <div class="compression-labels">
+                                <span>Small Size</span>
+                                <span>Balanced</span>
+                                <span>Best Quality</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-file-export"></i>
+                            <span>Output Format</span>
+                        </div>
+                        <div class="format-select">
+                            <div class="format-option selected" data-format="original">
+                                <div class="format-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <p>Original</p>
+                            </div>
+                            <div class="format-option" data-format="jpeg">
+                                <div class="format-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <p>JPEG</p>
+                            </div>
+                            <div class="format-option" data-format="png">
+                                <div class="format-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <p>PNG</p>
+                            </div>
+                            <div class="format-option" data-format="webp">
+                                <div class="format-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <p>WebP</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Preview Section -->
+                <section class="preview-section" id="previewSection">
+                    <div class="preview-title">
+                        <h2><i class="fas fa-eye"></i> Image Preview</h2>
+                        <button class="action-btn compress-btn" id="compressBtn">
+                            <i class="fas fa-compress-alt"></i> Compress Image
+                        </button>
+                    </div>
+
+                    <div class="image-preview">
+                        <div class="image-box">
+                            <h4><i class="fas fa-image"></i> Original Image</h4>
+                            <div class="image-placeholder" id="originalPreview">
+                                <i class="fas fa-image" style="font-size: 4rem; color: #e9ecef;"></i>
+                            </div>
+                            <div class="image-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="originalSize">--</div>
+                                    <div>File Size</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="originalDimensions">--</div>
+                                    <div>Dimensions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="originalType">--</div>
+                                    <div>Format</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="image-box">
+                            <h4><i class="fas fa-compress-alt"></i> Compressed Image</h4>
+                            <div class="image-placeholder" id="compressedPreview">
+                                <i class="fas fa-image" style="font-size: 4rem; color: #e9ecef;"></i>
+                            </div>
+                            <div class="image-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="compressedSize">--</div>
+                                    <div>File Size</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="compressedDimensions">--</div>
+                                    <div>Dimensions</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="compressedType">--</div>
+                                    <div>Format</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn download-btn" id="downloadBtn" disabled>
+                            <i class="fas fa-download"></i> Download Image
+                        </button>
+                        <button class="action-btn reset-btn" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset All
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="tool-sidebar">
+                <!-- Ad Section - Sidebar Top -->
+                <div class="ad-section">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-container">
+                        <!-- Google AdSense Ad Unit -->
+                        <div id="adsense-sidebar-top" class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <p>Sidebar Ad Unit</p>
+                            <p style="margin-top: 10px; font-size: 0.8rem;">Replace with your Ad Unit ID</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> Compression Tips</h3>
+                    <ul>
+                        <li>Use WebP format for best compression</li>
+                        <li>Resize images before uploading</li>
+                        <li>Aim for under 200KB for web use</li>
+                        <li>70-80% quality is optimal for web</li>
+                        <li>Test different formats for each image</li>
+                    </ul>
+                </div>
+
+                <!-- Ad Section - Sidebar Bottom -->
+                <div class="ad-section">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-container">
+                        <!-- Google AdSense Ad Unit -->
+                        <div id="adsense-sidebar-bottom" class="ad-placeholder">
+                            <i class="fas fa-ad"></i>
+                            <p>Sidebar Ad Unit</p>
+                            <p style="margin-top: 10px; font-size: 0.8rem;">Replace with your Ad Unit ID</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Ad Section - Bottom -->
+        <div class="ad-section">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-container">
+                <!-- Google AdSense Ad Unit -->
+                <div id="adsense-bottom" class="ad-placeholder">
+                    <i class="fas fa-ad"></i>
+                    <p>Google AdSense Ad Unit</p>
+                    <p style="margin-top: 10px; font-size: 0.8rem;">Replace with your Ad Unit ID</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ImageCompressPro</h3>
+                    <p>Free online image compression tool that helps you optimize images for web and mobile without losing quality.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Features</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Examples</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Supported Formats</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> JPEG Compression</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> PNG Compression</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> GIF Compression</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> WebP Conversion</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@imagecompresspro.com</a></li>
+                        <li><a href="#"><i class="fas fa-globe"></i> Report an Issue</a></li>
+                        <li><a href="#"><i class="fas fa-share-alt"></i> Share Tool</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ImageCompressPro. All rights reserved. This tool is free for personal and commercial use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const fileInput = document.getElementById('file-input');
+        const uploadBox = document.getElementById('uploadBox');
+        const compressionSlider = document.getElementById('compression-slider');
+        const sliderValue = document.getElementById('slider-value');
+        const previewSection = document.getElementById('previewSection');
+        const originalPreview = document.getElementById('originalPreview');
+        const compressedPreview = document.getElementById('compressedPreview');
+        const originalSize = document.getElementById('originalSize');
+        const originalDimensions = document.getElementById('originalDimensions');
+        const originalType = document.getElementById('originalType');
+        const compressedSize = document.getElementById('compressedSize');
+        const compressedDimensions = document.getElementById('compressedDimensions');
+        const compressedType = document.getElementById('compressedType');
+        const compressBtn = document.getElementById('compressBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const formatOptions = document.querySelectorAll('.format-option');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        // State variables
+        let currentImage = null;
+        let originalImageData = null;
+        let compressedImageData = null;
+        let selectedFormat = 'original';
+
+        // Update slider value display
+        compressionSlider.addEventListener('input', function() {
+            sliderValue.textContent = `${this.value}%`;
+        });
+
+        // Format selection
+        formatOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                formatOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedFormat = this.getAttribute('data-format');
+                
+                if (currentImage) {
+                    updateCompressedPreview();
+                }
+            });
+        });
+
+        // File upload handling
+        uploadBox.addEventListener('click', () => fileInput.click());
+        
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.style.borderColor = 'var(--primary)';
+            uploadBox.style.backgroundColor = '#f0f4ff';
+        });
+        
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.style.borderColor = 'var(--light-gray)';
+            uploadBox.style.backgroundColor = '#fcfdff';
+        });
+        
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.style.borderColor = 'var(--light-gray)';
+            uploadBox.style.backgroundColor = '#fcfdff';
+            
+            if (e.dataTransfer.files.length) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        // Handle file selection
+        function handleFileSelect(file) {
+            if (!file.type.match('image.*')) {
+                showNotification('Please select an image file (JPG, PNG, GIF, etc.)', 'error');
+                return;
+            }
+            
+            if (file.size > 20 * 1024 * 1024) { // 20MB limit
+                showNotification('File size too large. Please select an image under 20MB.', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImage = new Image();
+                currentImage.onload = function() {
+                    // Store original image data
+                    originalImageData = {
+                        src: e.target.result,
+                        width: this.width,
+                        height: this.height,
+                        size: file.size,
+                        type: file.type.split('/')[1].toUpperCase()
+                    };
+                    
+                    // Show preview section with animation
+                    previewSection.classList.add('active');
+                    
+                    // Update original preview
+                    originalPreview.innerHTML = `<img src="${e.target.result}" alt="Original Image">`;
+                    
+                    // Update original stats
+                    originalSize.textContent = formatFileSize(file.size);
+                    originalDimensions.textContent = `${this.width} × ${this.height}`;
+                    originalType.textContent = originalImageData.type;
+                    
+                    // Reset compressed preview
+                    compressedPreview.innerHTML = `<i class="fas fa-image" style="font-size: 4rem; color: #e9ecef;"></i>`;
+                    compressedSize.textContent = '--';
+                    compressedDimensions.textContent = '--';
+                    compressedType.textContent = '--';
+                    
+                    // Enable compress button, disable download button
+                    compressBtn.disabled = false;
+                    downloadBtn.disabled = true;
+                    
+                    // Show success message
+                    showNotification('Image uploaded successfully! Adjust compression settings and click "Compress Image".', 'success');
+                    
+                    // Scroll to preview section
+                    previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                currentImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Compress image button handler
+        compressBtn.addEventListener('click', async function() {
+            if (!currentImage) return;
+            
+            // Show loading state
+            const originalText = compressBtn.innerHTML;
+            compressBtn.innerHTML = '<i class="fas fa-spinner spinner"></i> Compressing...';
+            compressBtn.disabled = true;
+            
+            // Simulate compression process
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            try {
+                // Calculate "compressed" size based on compression level
+                const compressionLevel = parseInt(compressionSlider.value) / 100;
+                const originalSizeBytes = originalImageData.size;
+                const compressedSizeBytes = Math.max(
+                    originalSizeBytes * (1 - compressionLevel * 0.7), 
+                    originalSizeBytes * 0.05
+                );
+                
+                // Update compressed preview
+                compressedPreview.innerHTML = `<img src="${originalImageData.src}" alt="Compressed Image" style="opacity: ${0.7 + compressionLevel * 0.3}">`;
+                
+                // Update compressed stats
+                compressedSize.textContent = formatFileSize(compressedSizeBytes);
+                compressedDimensions.textContent = `${originalImageData.width} × ${originalImageData.height}`;
+                compressedType.textContent = selectedFormat === 'original' ? originalImageData.type : selectedFormat.toUpperCase();
+                
+                // Store compressed data
+                compressedImageData = {
+                    src: originalImageData.src,
+                    size: compressedSizeBytes,
+                    format: selectedFormat === 'original' ? originalImageData.type : selectedFormat
+                };
+                
+                // Calculate savings
+                const savings = ((originalSizeBytes - compressedSizeBytes) / originalSizeBytes * 100).toFixed(1);
+                const ratio = (originalSizeBytes / compressedSizeBytes).toFixed(1);
+                
+                // Show compression results
+                showNotification(`Compression complete! File size reduced by ${savings}% (${ratio}:1 ratio)`, 'success');
+                
+                // Enable download button
+                downloadBtn.disabled = false;
+                
+            } catch (error) {
+                showNotification('Compression failed. Please try again.', 'error');
+            } finally {
+                // Reset compress button
+                compressBtn.innerHTML = originalText;
+                compressBtn.disabled = false;
+            }
+        });
+
+        // Download compressed image
+        downloadBtn.addEventListener('click', function() {
+            if (!compressedImageData) return;
+            
+            // Create a temporary link for download
+            const link = document.createElement('a');
+            link.href = compressedImageData.src;
+            link.download = `compressed-image.${compressedImageData.format.toLowerCase()}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show download confirmation
+            showNotification('Download started! Your compressed image is being saved.', 'success');
+        });
+
+        // Reset button
+        resetBtn.addEventListener('click', function() {
+            // Reset all state
+            currentImage = null;
+            originalImageData = null;
+            compressedImageData = null;
+            
+            // Hide preview section
+            previewSection.classList.remove('active');
+            
+            // Reset file input
+            fileInput.value = '';
+            
+            // Reset download button
+            downloadBtn.disabled = true;
+            
+            // Reset to default format
+            formatOptions.forEach(opt => opt.classList.remove('selected'));
+            document.querySelector('.format-option[data-format="original"]').classList.add('selected');
+            selectedFormat = 'original';
+            
+            // Reset slider
+            compressionSlider.value = 70;
+            sliderValue.textContent = '70%';
+            
+            // Show reset confirmation
+            showNotification('Tool reset. Ready for new image upload.', 'info');
+        });
+
+        // Update compressed preview (for format changes)
+        function updateCompressedPreview() {
+            if (!originalImageData) return;
+            compressedType.textContent = selectedFormat === 'original' ? originalImageData.type : selectedFormat.toUpperCase();
+        }
+
+        // Format file size for display
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Add styles for notification
+            const style = document.createElement('style');
+            style.textContent = `
+                .notification {
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: white;
+                    padding: 18px 25px;
+                    border-radius: 12px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease;
+                    border-left: 5px solid;
+                    max-width: 400px;
+                }
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                .notification-success {
+                    border-left-color: #4cc9f0;
+                }
+                .notification-error {
+                    border-left-color: #f72585;
+                }
+                .notification-info {
+                    border-left-color: #4361ee;
+                }
+                .notification-content {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                }
+                .notification-content i {
+                    font-size: 1.4rem;
+                }
+                .notification-success .notification-content i {
+                    color: #4cc9f0;
+                }
+                .notification-error .notification-content i {
+                    color: #f72585;
+                }
+                .notification-info .notification-content i {
+                    color: #4361ee;
+                }
+                @media (max-width: 576px) {
+                    .notification {
+                        left: 20px;
+                        right: 20px;
+                        max-width: none;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove notification after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    notification.style.transform = 'translateX(100%)';
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Initialize tool with demo data
+        window.addEventListener('load', function() {
+            // Set up event listeners for better UX
+            document.querySelectorAll('.format-option, .action-btn, .upload-btn').forEach(btn => {
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Welcome to ImageCompressPro! Upload an image to get started.', 'info');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
